@@ -1,5 +1,9 @@
+﻿import sys, os
+site_pkgs = os.path.abspath('.venv/Lib/site-packages')
+if site_pkgs not in sys.path:
+    sys.path.insert(0, site_pkgs)
 # -*- mode: python ; coding: utf-8 -*-
-# Tauri sidecar — single-file backend (FastMCP + FastAPI on :11022)
+# Tauri sidecar â€” single-file backend (FastMCP + FastAPI on :11022)
 from PyInstaller.building.build_main import Analysis, EXE, PYZ
 from PyInstaller.utils.hooks import copy_metadata, collect_submodules
 
@@ -11,7 +15,7 @@ datas = [
     ("pyproject.toml", "."),
     ("INSTALL.md", "."),
 ]
-for pkg in ("fastmcp", "fastapi", "uvicorn", "pydantic", "starlette", "httpx", "prefab_ui"):
+for pkg in ("fastmcp", "fastapi", "uvicorn", "pydantic", "starlette", "httpx", "prefab_ui", "email-validator", "opentelemetry-api"):
     try:
         datas += copy_metadata(pkg)
     except Exception:
@@ -62,7 +66,7 @@ a = Analysis(
     optimize=0,
 )
 # Strip .dist-info but preserve metadata for packages that need it at runtime
-_keep_dist = ['fastmcp-', 'mcp-', 'fastapi-', 'pydantic-', 'uvicorn-', 'prefab_ui']
+_keep_dist = ['fastmcp-', 'mcp-', 'fastapi-', 'pydantic-', 'uvicorn-', 'prefab_ui', 'email_validator', 'opentelemetry_api']
 _saved = [e for e in a.datas if isinstance(e, tuple) and any(k in str(e[0]) for k in _keep_dist) and '.dist-info' in str(e[0])]
 for _list in [a.datas, a.binaries, a.zipfiles, a.scripts]:
     _list[:] = [e for e in _list if not (isinstance(e, tuple) and '.dist-info' in str(e[0]))]
@@ -92,6 +96,9 @@ exe = EXE(
     codesign_identity=None,
     entitlements_file=None,
 )
+
+
+
 
 
 
