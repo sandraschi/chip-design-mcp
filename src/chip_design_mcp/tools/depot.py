@@ -22,7 +22,7 @@ _PDK_MAP = {"sky130": "sky130A", "gf180mcu": "gf180mcuA", "ihp-sg13g2": "ihp-sg1
 
 
 def _rtl_counter(name: str) -> str:
-    return f"""// {name} — Parameterizable up-counter with synchronous reset
+    return f"""// {name} - Parameterizable up-counter with synchronous reset
 
 module {name} #(
     parameter WIDTH = 8
@@ -45,7 +45,7 @@ endmodule
 
 
 def _rtl_alu(name: str) -> str:
-    return f"""// {name} — Simple 8-bit ALU with add/sub/and/or/xor
+    return f"""// {name} - Simple 8-bit ALU with add/sub/and/or/xor
 
 module {name} (
     input  wire [7:0] a,
@@ -78,7 +78,7 @@ endmodule
 
 
 def _rtl_fsm(name: str) -> str:
-    return f"""// {name} — Simple 3-state FSM (IDLE -> BUSY -> DONE -> IDLE)
+    return f"""// {name} - Simple 3-state FSM (IDLE -> BUSY -> DONE -> IDLE)
 
 module {name} (
     input  wire clk,
@@ -117,7 +117,7 @@ endmodule
 
 
 def _rtl_empty(name: str) -> str:
-    return f"""// {name} — User-defined module
+    return f"""// {name} - User-defined module
 
 module {name} (
     input  wire clk,

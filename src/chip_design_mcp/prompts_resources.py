@@ -10,16 +10,16 @@ def register_prompts_and_resources(mcp) -> None:
     def chip_design_quickstart() -> str:
         return """# chip-design-mcp Quickstart
 
-1. chip_status — EDA binaries and PDK on PATH / PDK_ROOT
-2. chip_available_pdks — sky130, gf180mcu, ihp-sg13g2
-3. depot_init — scaffold RTL + cocotb project
-4. sim_run_testbench — verify RTL
-5. syn_read_verilog → syn_run → syn_stats — Yosys synthesis
-6. pr_create_design → pr_configure → pr_run_flow — OpenLane (Docker or native)
-7. verify_drc / verify_lvs / verify_timing — signoff
-8. pr_export_gds — GDSII output
+1. chip_status - EDA binaries and PDK on PATH / PDK_ROOT
+2. chip_available_pdks - sky130, gf180mcu, ihp-sg13g2
+3. depot_init - scaffold RTL + cocotb project
+4. sim_run_testbench - verify RTL
+5. syn_read_verilog → syn_run → syn_stats - Yosys synthesis
+6. pr_create_design → pr_configure → pr_run_flow - OpenLane (Docker or native)
+7. verify_drc / verify_lvs / verify_timing - signoff
+8. pr_export_gds - GDSII output
 
-Backend http://127.0.0.1:11022/mcp — Webapp http://127.0.0.1:11023
+Backend http://127.0.0.1:11022/mcp - Webapp http://127.0.0.1:11023
 Skill: skill://chip-design-expert/SKILL.md
 """
 
@@ -42,7 +42,7 @@ Skill: skill://chip-design-expert/SKILL.md
             Message(
                 "Before pr_run_flow: confirm pr_status (docker or native), PDK_ROOT set, "
                 "pr_create_design + pr_configure done, and RTL simulated. "
-                "OpenLane Docker image is large — allow time for first pull.",
+                "OpenLane Docker image is large - allow time for first pull.",
                 role="user",
             )
         ]

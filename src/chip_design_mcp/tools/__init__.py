@@ -1,4 +1,4 @@
-"""Chip design MCP tool modules — each exposes register_*_tools(mcp, ...)."""
+"""Chip design MCP tool modules - each exposes register_*_tools(mcp, ...)."""
 
 from chip_design_mcp.tools.agentic import register_agentic_chip_tools
 from chip_design_mcp.tools.depot import register_depot_tools
