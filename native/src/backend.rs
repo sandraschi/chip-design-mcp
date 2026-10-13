@@ -34,12 +34,15 @@ fn log_line(app: &AppHandle, message: &str) {
 }
 
 fn resolve_bundled_backend(app: &AppHandle) -> Result<PathBuf, String> {
+    // Prefer resources/ - a flat {install_dir}/{BACKEND_NAME} is a known stale-shadow
+    // trap (orphaned copies from old installs aren't tracked by the NSIS uninstaller
+    // and never get overwritten by a fresh build). See TAURI_PRODUCTION_PITFALLS.md §13 #19.
     let mut tried = Vec::new();
-    if let Ok(path) = app.path().resolve(BACKEND_NAME, BaseDirectory::Resource) {
+    if let Ok(path) = app.path().resolve("resources/chip-design-mcp-backend.exe", BaseDirectory::Resource) {
         tried.push(path.display().to_string());
         if path.exists() { return Ok(path); }
     }
-    if let Ok(path) = app.path().resolve("resources/chip-design-mcp-backend.exe", BaseDirectory::Resource) {
+    if let Ok(path) = app.path().resolve(BACKEND_NAME, BaseDirectory::Resource) {
         tried.push(path.display().to_string());
         if path.exists() { return Ok(path); }
     }
@@ -58,13 +61,17 @@ pub fn materialize_backend(app: &AppHandle) -> Result<PathBuf, String> {
     }
     let bundled = resolve_bundled_backend(app)?;
     log_line(app, &format!("using bundled backend: {}", bundled.display()));
-    Ok(bundled)
+    // Strip Windows extended-length prefix
+    let s = bundled.to_string_lossy().to_string();
+    let clean = s.strip_prefix("\\\\?\\").map(PathBuf::from).unwrap_or(bundled.clone());
+    Ok(clean)
 }
 
 fn free_port(port: u16) {
     #[cfg(windows)] {
+        use std::os::windows::process::CommandExt;
         let script = format!("Get-NetTCPConnection -LocalPort {port} -ErrorAction SilentlyContinue | ForEach-Object {{ taskkill /F /PID $_.OwningProcess /T 2>$null }}");
-        let _ = Command::new("powershell.exe").args(["-NoProfile", "-Command", &script]).stdout(Stdio::null()).stderr(Stdio::null()).status();
+        let _ = Command::new("powershell.exe").args(["-NoProfile", "-Command", &script]).stdout(Stdio::null()).stderr(Stdio::null()).creation_flags(0x0800_0000).status();
         thread::sleep(Duration::from_millis(300));
     }
 }
